@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.smartcampus.ui.AdminDashboardController" prefWidth="960" prefHeight="600">
+    <top>
+        <HBox spacing="12" padding="20">
+            <children>
+                <Label text="Admin Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Button text="Logout" onAction="#handleLogout"/>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="resourceTable">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="180"/>
+                <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="260"/>
+                <TableColumn fx:id="totalColumn" text="Total" prefWidth="80"/>
+                <TableColumn fx:id="availableColumn" text="Available" prefWidth="90"/>
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="12" padding="20">
+            <children>
+                <Label text="Resource Details" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="65"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="30"/>
+                        <RowConstraints minHeight="30"/>
+                        <RowConstraints minHeight="80"/>
+                        <RowConstraints minHeight="30"/>
+                        <RowConstraints minHeight="30"/>
+                    </rowConstraints>
+                    <children>
+                        <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="nameField" promptText="Resource name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextArea fx:id="descriptionField" promptText="Resource description" prefRowCount="3"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Total Quantity" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="totalField" promptText="e.g. 10" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Available" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="availableField" promptText="e.g. 5" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </children>
+                </GridPane>
+                <HBox spacing="10">
+                    <children>
+                        <Button fx:id="saveButton" text="Create" onAction="#handleSave" prefWidth="90"/>
+                        <Button text="Delete" onAction="#handleDelete" prefWidth="90"/>
+                        <Button text="Clear" onAction="#handleClear" prefWidth="80"/>
+                    </children>
+                </HBox>
+                <Button text="Refresh" onAction="#handleRefresh" maxWidth="Infinity"/>
+            </children>
+        </VBox>
+    </right>
+</BorderPane>
+
